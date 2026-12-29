@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Vaulting Analytics</title>
+  <meta name="description" content="Privacy policy for Vaulting Analytics. Offline-first on-device storage, zero ads, zero tracking SDKs, optional user-initiated backups and BYOK AI." />
+  <meta name="theme-color" content="#090a0d" />
+  <link rel="canonical" href="https://vaultinganalytics.com/privacy.html" />
+  <link rel="icon" type="image/png" href="./assets/favicon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vaultinganalytics.com/privacy.html" />
+  <meta property="og:title" content="Privacy Policy — Vaulting Analytics" />
+  <meta property="og:description" content="How Vaulting Analytics protects athlete and coach data on-device." />
+  <meta property="og:image" content="https://vaultinganalytics.com/assets/app-icon.png" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="Vaulting Analytics Home">
+        <span class="brand-icon">
+          <img src="./assets/app-icon.png" alt="Vaulting Analytics icon" width="34" height="34" />
+        </span>
+        <span class="brand-wordmark">VAULTING <span>ANALYTICS</span></span>
+      </a>
+
+      <div class="nav-wrap">
+        <ul class="nav-links">
+          <li><a href="./index.html#lab">Start-Mark Lab</a></li>
+          <li><a href="./index.html#workflow">Workflow</a></li>
+          <li><a href="./index.html#coaches">Coaches</a></li>
+          <li><a href="./index.html#support">Support</a></li>
+          <li><a href="./privacy.html" aria-current="page">Privacy</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <a href="./index.html" class="header-cta">&larr; Home</a>
+
+          <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="./index.html#lab">Start-Mark Lab</a>
+      <a href="./index.html#workflow">Workflow</a>
+      <a href="./index.html#coaches">Coaches</a>
+      <a href="./index.html#support">Support &amp; FAQ</a>
+      <a href="./privacy.html">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="section-eyebrow muted" style="margin-bottom: 10px;">Legal &amp; Store Privacy Policy</p>
+        <h1>Privacy Policy</h1>
+        <p class="page-meta">
+          Effective Date: December 29, 2026 &nbsp;&middot;&nbsp; App: Vaulting Analytics &nbsp;&middot;&nbsp; Operator: Skewploy LLC (skewploy.com)
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="policy-summary">
+          <strong>Short version:</strong> Vaulting Analytics is built offline-first. Athlete profiles, jump logs, pole bags, notes, and videos stay locally on your device. Skewploy LLC does <strong>not</strong> sell your data, load external Google Fonts, run third-party advertising or cross-app tracking SDKs, or operate a central cloud database of your workouts.
+        </div>
+
+        <div class="policy-list">
+          <div class="policy-item">
+            <span class="policy-num">01</span>
+            <h2>Data Stored on Your Device</h2>
+            <p>
+              On Web, PWA, and Desktop, records and attached videos live locally in your browser&rsquo;s on-device database (IndexedDB). On iOS and Android, records and videos live in persistent app-only storage on your device so they are protected from automatic browser eviction. This includes athlete profiles, pole bags, sessions, jump logs, marks, weather entries, ratings, notes, preferences, backup metadata, and optional AI Coach chat history. Mobile builds default to a 100 MB per-clip video limit to protect device memory, with an opt-in override warning in Settings.
+            </p>
+          </div>
+
+          <div class="policy-item">
+            <span class="policy-num">02</span>
+            <h2>No Accounts &amp; Optional Backups</h2>
+            <p>
+              Vaulting Analytics requires no Skewploy account and runs no central backend server. Two optional, user-initiated backup options exist: (a) <strong>OS Share Sheet / Synced Folder</strong> export (JSON or CSV) to iCloud Drive, Google Drive, OneDrive, or Files with zero OAuth; and (b) optional Web/PWA <strong>Google Drive Direct Backup</strong> using the least-privilege <code>https://www.googleapis.com/auth/drive.file</code> scope so the app can touch only backup files it creates inside your own <em>Vaulting Analytics Backups</em> folder, keeping access tokens strictly in temporary browser memory.
+            </p>
+          </div>
+
+          <div class="policy-item">
+            <span class="policy-num">03</span>
+            <h2>Optional Permissions &amp; Weather</h2>
+            <p>
+              Outdoor wind and temperature default to <strong>Manual</strong> entry (zero external network calls). If you opt in to US public-domain <strong>NOAA / National Weather Service</strong> forecasts or a custom weather server URL you provide, approximate coordinates go directly from your device to that endpoint and are never stored by Skewploy LLC. Microphone (OS speech recognition) and Camera/Photos are accessed only when you invoke voice input, pole-sheet scanning, or jump video attachment.
+            </p>
+          </div>
+
+          <div class="policy-item">
+            <span class="policy-num">04</span>
+            <h2>Optional BYOK AI Features</h2>
+            <p>
+              All core tracking features work offline without AI. If you voluntarily enter your own API key for <strong>Google Gemini</strong>, <strong>OpenAI</strong>, <strong>Anthropic Claude</strong>, or <strong>OpenRouter</strong>, the key stays local (using native Keychain/Keystore secure storage on mobile builds) and is never sent to Skewploy LLC. Requests go straight to your chosen provider when you chat, scan a pole sheet, or explicitly confirm sending 8 resized video keyframes. <strong>Gemini Free Tier notice:</strong> unpaid Google AI Studio keys outside the EEA, UK, or Switzerland may allow Google to use submitted data to improve its models; use a paid tier or another provider for strict non-training handling of student or minor athlete data.
+            </p>
+          </div>
+
+          <div class="policy-item">
+            <span class="policy-num">05</span>
+            <h2>Analytics, Fonts, Ads &amp; Hosting</h2>
+            <p>
+              Skewploy LLC does not sell, rent, or trade personal information, does not display third-party ads, does not embed cross-app analytics or tracking SDKs, and does not call external font CDNs such as Google Fonts. Standard web hosting logs may be processed by our static host (Cloudflare) when you visit this website. Emails sent to us are used solely to respond to your request.
+            </p>
+          </div>
+
+          <div class="policy-item">
+            <span class="policy-num">06</span>
+            <h2>Student Athletes, Export &amp; Deletion</h2>
+            <p>
+              Because core records remain locally on the athlete&rsquo;s, parent&rsquo;s, or coach&rsquo;s device rather than on Skewploy servers, we do not knowingly collect personal information from children online. You can export JSON/CSV backups, delete profiles or jumps, remove unused cached videos inside Settings, or uninstall the app to clear local data. For privacy questions or email deletion requests, contact <a href="mailto:support@skewploy.com">support@skewploy.com</a>.
+            </p>
+          </div>
+        </div>
+
+        <p class="policy-safety">
+          <strong>Safety Disclaimer &amp; Policy Updates:</strong> Pole vaulting carries inherent risk of serious injury. Analytics, start-mark suggestions, and optional AI coaching notes (including NFHS/NCAA weight-rating checks) are informational only and must not replace a certified coach, manufacturer guidelines, or proper safety equipment. We may update this policy as features evolve; revisions will be posted at this URL with an updated effective date.
+        </p>
+
+        <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="mailto:support@skewploy.com" class="btn btn-lime">Contact support@skewploy.com</a>
+          <button type="button" id="copyEmailBtn" class="btn btn-outline">Copy Email</button>
+          <a href="./index.html" class="btn btn-outline">&larr; Back to Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="./assets/skewploy-icon.png" alt="Skewploy mark" width="16" height="16" />
+        <span>&copy; 2026 Vaulting Analytics &middot; Built by <a href="https://skewploy.com" target="_blank" rel="noopener noreferrer">Skewploy LLC</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://skewploy.com" target="_blank" rel="noopener noreferrer">skewploy.com &#8599;</a>
+        <a href="./index.html#support">Support</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="mailto:support@skewploy.com">support@skewploy.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
