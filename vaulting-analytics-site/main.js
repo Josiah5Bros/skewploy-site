@@ -65,6 +65,26 @@
     });
   }
 
+  /* 5-Theme Aurora Preview Switcher */
+  var themeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-site-theme]'));
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var themeColors = {
+    default: '#070a10',
+    midnight: '#040917',
+    ember: '#0d0908',
+    crimson: '#0b070a',
+    light: '#f5f7fb'
+  };
+
+  function readCssVar(name, fallback) {
+    try {
+      var val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
   /* Interactive Start-Mark Sync Lab (Imperial & Metric) */
   var avgSlider = document.getElementById('avgTakeoffSlider');
   var targetSlider = document.getElementById('targetTakeoffSlider');
@@ -91,10 +111,16 @@
   var MIN_IN = 138;
   var MAX_IN = 162;
 
+  function formatHalfInch(val) {
+    var rounded = Math.round(val * 2) / 2;
+    return rounded % 1 === 0 ? String(Math.round(rounded)) : rounded.toFixed(1);
+  }
+
   function formatImperial(inchesTotal) {
-    var feet = Math.floor(inchesTotal / 12);
-    var inches = (inchesTotal - feet * 12).toFixed(1);
-    return feet + "' " + inches + '"';
+    var roundedTotal = Math.round(inchesTotal * 2) / 2;
+    var feet = Math.floor(roundedTotal / 12);
+    var inches = roundedTotal - feet * 12;
+    return feet + "' " + formatHalfInch(inches) + '"';
   }
 
   function formatMetric(inchesTotal) {
@@ -151,37 +177,78 @@
       deltaBar.setAttribute('x2', String(tx));
     }
 
+    var accentPrimary = readCssVar('--lime', '#c8ff2e');
+    var accentSecondary = readCssVar('--cyan', '#38bdf8');
+    var onPrimary = readCssVar('--on-lime', '#070a10');
+    var accentSuccess = readCssVar('--success', '#4ade80');
+    var onSuccess = document.documentElement.getAttribute('data-theme') === 'light' ? '#ffffff' : '#070a10';
+
     var isDialed = Math.abs(deltaIn) < 0.5;
     if (isDialed) {
       syncBadge.textContent = 'DIALED IN ✓';
-      syncBadge.style.background = '#4ade80';
-      syncBadge.style.color = '#090a0d';
-      if (deltaBar) deltaBar.setAttribute('stroke', '#4ade80');
+      syncBadge.style.background = accentSuccess;
+      syncBadge.style.color = onSuccess;
+      if (deltaBar) deltaBar.setAttribute('stroke', accentSuccess);
       syncExplanation.textContent =
         'Your takeoff lands cleanly inside your optimal zone on this pole. Hold your current start mark.';
       return;
     }
 
-    var amountText = unitMode === 'met' ? Math.abs(deltaCm) + ' cm' : Math.abs(deltaIn).toFixed(1) + '"';
+    var amountText = unitMode === 'met' ? Math.abs(deltaCm) + ' cm' : formatHalfInch(Math.abs(deltaIn)) + '"';
     if (deltaIn > 0) {
       syncBadge.textContent = 'MOVE START BACK +' + amountText;
-      syncBadge.style.background = '#ccff00';
-      syncBadge.style.color = '#090a0d';
-      if (deltaBar) deltaBar.setAttribute('stroke', '#ccff00');
+      syncBadge.style.background = accentPrimary;
+      syncBadge.style.color = onPrimary;
+      if (deltaBar) deltaBar.setAttribute('stroke', accentPrimary);
       syncExplanation.innerHTML =
-        'Taking off <strong style="color:#ccff00">' +
+        'Taking off <strong style="color:var(--lime)">' +
         amountText +
         ' under</strong> target. Slide your runway start mark back so your plant hits your optimal takeoff zone.';
     } else {
       syncBadge.textContent = 'MOVE START FORWARD -' + amountText;
-      syncBadge.style.background = '#22d3ee';
-      syncBadge.style.color = '#090a0d';
-      if (deltaBar) deltaBar.setAttribute('stroke', '#22d3ee');
+      syncBadge.style.background = accentSecondary;
+      syncBadge.style.color = document.documentElement.getAttribute('data-theme') === 'light' ? '#ffffff' : '#070a10';
+      if (deltaBar) deltaBar.setAttribute('stroke', accentSecondary);
       syncExplanation.innerHTML =
-        'Taking off <strong style="color:#22d3ee">' +
+        'Taking off <strong style="color:var(--cyan)">' +
         amountText +
         ' out</strong> past target. Move your runway start mark forward to close the gap.';
     }
+  }
+
+  function applyTheme(themeKey, persist) {
+    var key = themeColors[themeKey] ? themeKey : 'default';
+    if (key === 'default') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', key);
+    }
+    if (metaTheme) metaTheme.setAttribute('content', themeColors[key]);
+    themeButtons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-site-theme') === key));
+    });
+    if (persist) {
+      try {
+        window.localStorage.setItem('va_site_theme', key);
+      } catch (e) {
+        /* ignore storage failures */
+      }
+    }
+    updateSyncLab();
+  }
+
+  themeButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyTheme(btn.getAttribute('data-site-theme'), true);
+    });
+  });
+
+  var initialTheme = 'default';
+  try {
+    var storedTheme = window.localStorage.getItem('va_site_theme');
+    if (storedTheme && themeColors[storedTheme]) initialTheme = storedTheme;
+  } catch (e) {
+    /* ignore storage failures */
   }
 
   unitButtons.forEach(function (btn) {
@@ -198,5 +265,5 @@
   avgSlider.addEventListener('input', updateSyncLab);
   targetSlider.addEventListener('input', updateSyncLab);
   updateTicks();
-  updateSyncLab();
+  applyTheme(initialTheme, false);
 })();

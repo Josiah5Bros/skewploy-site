@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vaulting Analytics — Pole Vault Performance &amp; Velocity Tracker</title>
   <meta name="description" content="Every step, every takeoff, zero noise. Offline-first pole vault performance logbook, step tracker, and video velocity tool for athletes and coaches." />
-  <meta name="theme-color" content="#090a0d" />
+  <meta name="theme-color" content="#070a10" />
   <link rel="canonical" href="https://vaultinganalytics.com/" />
   <link rel="icon" type="image/png" href="./assets/favicon-192.png" />
   <link rel="apple-touch-icon" href="./assets/app-icon.png" />
@@ -73,8 +73,8 @@
       <div class="container hero-grid">
         <div>
           <div class="eyebrow-row">
-            <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Built Trackside &middot; Offline-First</span>
-            <span class="status-tag">iOS &amp; Android Coming Soon &middot; Web/PWA &amp; Desktop</span>
+            <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Aurora Telemetry &middot; Offline-First</span>
+            <span class="status-tag">iOS &amp; Android In Final Testing &middot; Windows Desktop</span>
           </div>
 
           <h1>
@@ -84,7 +84,7 @@
           </h1>
 
           <p class="hero-lead">
-            Log jumps between attempts in seconds, match your start mark to your real takeoff on every pole, and keep film, weather, and coaching cues organized privately on your phone.
+            Log jumps between attempts with velocity-sensitive radial dials, sync your start mark to your real takeoff on every pole, track Push-Off PRs and Barrier Clubs, and keep film privately on your device.
           </p>
 
           <div class="hero-actions">
@@ -99,54 +99,85 @@
 
         <!-- Phone Mockup -->
         <div class="phone-wrap">
-          <div class="phone-frame" aria-label="Example jump log screen inside Vaulting Analytics">
+          <div class="phone-frame" aria-label="Example Aurora Telemetry jump summary inside Vaulting Analytics">
             <div class="phone-topbar">
-              <span class="meet">OUTDOOR MEET</span>
+              <span class="meet">ITC &middot; INDOOR</span>
               <span class="step">6-STEP</span>
             </div>
 
             <div class="phone-card">
               <div class="phone-card-head">
-                <span class="phone-attempt">Attempt 2</span>
+                <span class="phone-attempt">New Bar PR</span>
                 <span class="phone-cleared">CLEARED</span>
               </div>
-              <div class="phone-height">16' 6"</div>
-              <div class="phone-meta">Bar &middot; Light brush &middot; Std 25.5"</div>
+              <div class="phone-height">16' 7"</div>
+              <div class="phone-meta">Bar &middot; Clean push-off &middot; Std 27.5"</div>
 
-              <svg viewBox="0 0 240 68" class="phone-svg" aria-hidden="true">
-                <line x1="10" y1="58" x2="230" y2="58" stroke="#232730" stroke-width="1.5"></line>
-                <line x1="176" y1="12" x2="176" y2="58" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="3 3"></line>
-                <circle cx="176" cy="20" r="3" fill="#ccff00"></circle>
-                <path d="M20 56 Q 115 2, 220 44" fill="none" stroke="#ccff00" stroke-width="2.5" stroke-linecap="round"></path>
-                <circle cx="64" cy="40" r="3.5" fill="#22d3ee"></circle>
-                <text x="14" y="16" fill="#94a3b8" font-size="12" font-family="ui-monospace, monospace">TO 12'4"</text>
-                <text x="184" y="24" fill="#ccff00" font-size="12" font-family="ui-monospace, monospace">BAR</text>
+              <svg viewBox="0 0 240 72" class="phone-svg" aria-hidden="true">
+                <!-- Runway & landing pit -->
+                <line x1="8" y1="62" x2="232" y2="62" stroke="var(--line-strong)" stroke-width="1.5"></line>
+                <rect x="12" y="54" width="114" height="8" rx="2" fill="var(--surface-alt)" stroke="var(--line-strong)" stroke-width="1"></rect>
+                <!-- Plant box U-cutout -->
+                <path d="M126 54 L132 62 L144 62 L148 54" fill="none" stroke="var(--cyan)" stroke-width="1.6"></path>
+                <!-- Standard upright & crossbar -->
+                <line x1="122" y1="22" x2="122" y2="62" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"></line>
+                <line x1="114" y1="30" x2="130" y2="30" stroke="var(--lime)" stroke-width="3" stroke-linecap="round"></line>
+                <!-- Bending vaulting pole planted in the box -->
+                <path d="M138 62 Q 168 40, 148 20" fill="none" stroke="var(--cyan)" stroke-width="2.4" stroke-linecap="round"></path>
+                <!-- Clearance arc from takeoff (right) over crossbar into pit (left) -->
+                <path d="M214 58 Q 124 -6, 36 50" fill="none" stroke="var(--lime)" stroke-width="2.4" stroke-linecap="round"></path>
+                <circle cx="192" cy="44" r="3.4" fill="var(--cyan)"></circle>
+                <circle cx="122" cy="23" r="3.2" fill="var(--lime)"></circle>
+                <text x="156" y="13" fill="var(--muted)" font-size="9.5" font-family="ui-monospace, monospace">TO 12'6"</text>
+                <text x="12" y="16" fill="var(--lime)" font-size="9.5" font-family="ui-monospace, monospace">BAR 16'7"</text>
               </svg>
             </div>
 
-            <div class="phone-stats">
-              <div class="phone-stat">
-                <div class="phone-stat-label">Takeoff</div>
-                <div class="phone-stat-val cyan">12' 4"</div>
+            <div class="phone-kpis">
+              <div class="phone-kpi">
+                <div class="phone-kpi-label">Push-Off PR</div>
+                <div class="phone-kpi-val lime">+2' 5.9"</div>
               </div>
-              <div class="phone-stat">
-                <div class="phone-stat-label">Start Mark</div>
-                <div class="phone-stat-val">88' 5"</div>
+              <div class="phone-kpi">
+                <div class="phone-kpi-label">1st-Attempt</div>
+                <div class="phone-kpi-val">67%</div>
+              </div>
+              <div class="phone-kpi">
+                <div class="phone-kpi-label">Peak Speed</div>
+                <div class="phone-kpi-val cyan">9.40 m/s</div>
               </div>
             </div>
 
             <div class="phone-pole">
               <span>Pole</span>
-              <strong>15'0" &middot; 170 / 17.5</strong>
+              <strong>16' 0" &middot; 185 lbs &middot; 14.8</strong>
             </div>
 
-            <div class="phone-voice">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-                <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
-                <line x1="12" y1="19" x2="12" y2="22"></line>
-              </svg>
-              Quick Voice Update
+            <div class="phone-nav" aria-hidden="true">
+              <div class="phone-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+                <span>Log</span>
+              </div>
+              <div class="phone-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 18 9 18 9 13 14 13 14 8 20 8"></polyline></svg>
+                <span>Steps</span>
+              </div>
+              <div class="phone-nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="12"></line><line x1="12" y1="20" x2="12" y2="6"></line><line x1="18" y1="20" x2="18" y2="10"></line></svg>
+                <span>Stats</span>
+              </div>
+              <div class="phone-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polygon points="10 9 15 12 10 15 10 9"></polygon></svg>
+                <span>Film</span>
+              </div>
+              <div class="phone-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="19" x2="13" y2="5"></line><line x1="13" y1="19" x2="17" y2="5"></line></svg>
+                <span>Poles</span>
+              </div>
+              <div class="phone-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Coach</span>
+              </div>
             </div>
           </div>
         </div>
@@ -176,7 +207,7 @@
             <div>
               <div class="slider-head">
                 <label for="avgTakeoffSlider">Today&rsquo;s Avg Takeoff</label>
-                <span id="avgTakeoffVal" class="slider-val cyan">12' 0.0"</span>
+                <span id="avgTakeoffVal" class="slider-val cyan">12' 0"</span>
               </div>
               <input id="avgTakeoffSlider" type="range" min="138" max="162" step="0.5" value="144" class="range-input cyan" />
               <div class="slider-ticks">
@@ -188,7 +219,7 @@
             <div>
               <div class="slider-head">
                 <label for="targetTakeoffSlider">Target Optimal Takeoff</label>
-                <span id="targetTakeoffVal" class="slider-val lime">12' 5.0"</span>
+                <span id="targetTakeoffVal" class="slider-val lime">12' 5"</span>
               </div>
               <input id="targetTakeoffSlider" type="range" min="138" max="162" step="0.5" value="149" class="range-input" />
               <div class="slider-ticks">
@@ -201,22 +232,22 @@
           <div class="lab-readout">
             <div class="readout-head">
               <span class="readout-label">Adjustment</span>
-              <span id="syncBadge" class="sync-badge">MOVE START BACK +5.0"</span>
+              <span id="syncBadge" class="sync-badge">MOVE START BACK +5"</span>
             </div>
 
             <p id="syncExplanation" class="readout-copy">
-              Taking off <strong style="color:#ccff00">5.0" under</strong> target. Slide your runway start mark back so your plant hits your optimal takeoff zone.
+              Taking off <strong style="color:var(--lime)">5" under</strong> target. Slide your runway start mark back so your plant hits your optimal takeoff zone.
             </p>
 
             <svg viewBox="0 0 360 76" class="runway-svg" aria-label="Visual takeoff zone relative to target">
-              <line x1="20" y1="42" x2="340" y2="42" stroke="#232730" stroke-width="6" stroke-linecap="round"></line>
-              <rect id="targetZoneRect" x="150" y="32" width="24" height="20" rx="4" fill="#ccff00" fill-opacity="0.22" stroke="#ccff00" stroke-width="1.5"></rect>
-              <line id="targetPinLine" x1="162" y1="22" x2="162" y2="60" stroke="#ccff00" stroke-width="2"></line>
-              <circle id="avgDot" cx="105" cy="42" r="7" fill="#22d3ee" stroke="#090a0d" stroke-width="2"></circle>
-              <line id="deltaBar" x1="105" y1="42" x2="162" y2="42" stroke="#ccff00" stroke-width="2.5" stroke-dasharray="4 3"></line>
-              <text id="svgMinTick" x="20" y="72" fill="#64748b" font-size="12" font-family="ui-monospace, monospace">11'6" BOX</text>
-              <text id="svgMaxTick" x="268" y="72" fill="#64748b" font-size="12" font-family="ui-monospace, monospace">13'6" OUT</text>
-              <text id="svgTargetLbl" x="162" y="16" text-anchor="middle" fill="#ccff00" font-size="12" font-family="ui-monospace, monospace">TARGET</text>
+              <line x1="20" y1="42" x2="340" y2="42" stroke="var(--line-strong)" stroke-width="6" stroke-linecap="round"></line>
+              <rect id="targetZoneRect" x="150" y="32" width="24" height="20" rx="4" fill="var(--lime)" fill-opacity="0.22" stroke="var(--lime)" stroke-width="1.5"></rect>
+              <line id="targetPinLine" x1="162" y1="22" x2="162" y2="60" stroke="var(--lime)" stroke-width="2"></line>
+              <circle id="avgDot" cx="105" cy="42" r="7" fill="var(--cyan)" stroke="var(--bg)" stroke-width="2"></circle>
+              <line id="deltaBar" x1="105" y1="42" x2="162" y2="42" stroke="var(--lime)" stroke-width="2.5" stroke-dasharray="4 3"></line>
+              <text id="svgMinTick" x="20" y="72" fill="var(--dim)" font-size="12" font-family="ui-monospace, monospace">11'6" BOX</text>
+              <text id="svgMaxTick" x="268" y="72" fill="var(--dim)" font-size="12" font-family="ui-monospace, monospace">13'6" OUT</text>
+              <text id="svgTargetLbl" x="162" y="16" text-anchor="middle" fill="var(--lime)" font-size="12" font-family="ui-monospace, monospace">TARGET</text>
             </svg>
           </div>
         </div>
@@ -232,26 +263,56 @@
         <div class="workflow-grid">
           <div class="workflow-col accent">
             <div class="workflow-num">01</div>
-            <h3>Log Between Jumps in 5 Seconds</h3>
+            <h3>Compact Logging &amp; Radial Dials</h3>
             <p>
-              Carry settings forward from your previous jump, tap or speak a quick field update, and keep indoor and outdoor runways cleanly separated. Track bar or bungee height, standards, grip, clearance contact, wind, and warm-up drills without touching a spreadsheet.
+              Keep your active session strip, single-row <strong>Copy Prev / Quick Update / Warm-up</strong> pills, and pole selector right at thumb reach. Tap any borderless measurement number to open a fullscreen 120Hz velocity-sensitive dial with quick-jump &plusmn; pills and half-inch (0.5&quot;) step mark rounding.
             </p>
           </div>
 
           <div class="workflow-col cyan">
             <div class="workflow-num">02</div>
-            <h3>Steps &amp; Takeoff by Pole Length</h3>
+            <h3>Analytics, Push-Off PR &amp; Barrier Clubs</h3>
             <p>
-              Season-aware baselines flag typos without erasing valid older years as athletes get faster. Optimal takeoff analysis separates results by pole length and effective grip, and your pole bag auto-sorts shortest to longest and softest to stiffest flex.
+              A clean 3-tab Stats hub (<strong>Summary &middot; Cues &amp; Speed &middot; History</strong>) surfaces Push-Off PR, 1st-Attempt Make Rate, tight per-athlete Season Height Trends, and pole-length takeoff sync. Earn 8-tier Men&rsquo;s &amp; Women&rsquo;s Barrier Clubs up to 6.00m plus Session Mastery streaks with <strong>Hype / Full / Subtle / Off</strong> celebrations.
             </p>
           </div>
 
           <div class="workflow-col">
             <div class="workflow-num">03</div>
-            <h3>Film, Velocity &amp; Optional AI Coach</h3>
+            <h3>Film, Velocity &amp; BYOK Coach</h3>
             <p>
-              Filter jump videos by height, step count, outcome, or rating, and time last-5m approach speed (including slow-motion clips). Everything core works 100% offline &mdash; or plug in your own Gemini, OpenAI, Claude, or OpenRouter key for optional AI review.
+              Filter jump clips by height, step count, outcome, or rating and time last-5m approach speed (including slow-motion clips). Core tools run 100% offline &mdash; or connect your own Gemini, OpenAI, Claude, or OpenRouter key with <strong>Inspect AI Context</strong> and built-in NFHS Rule 6-5-3 / NCAA pole weight-rating safety flags.
             </p>
+          </div>
+        </div>
+
+        <div class="theme-strip-wrap" aria-label="Preview the 5 Aurora Telemetry app themes">
+          <div class="theme-strip-head">
+            <span class="theme-strip-label">5 Aurora Telemetry Themes</span>
+            <span class="theme-strip-sub">Tap a theme to preview the exact in-app palette right here.</span>
+          </div>
+
+          <div class="theme-strip" role="group" aria-label="Select preview theme">
+            <button type="button" class="theme-chip" data-site-theme="default" aria-pressed="true">
+              <span class="theme-swatch" style="background:linear-gradient(135deg,#c8ff2e 50%,#38bdf8 50%);" aria-hidden="true"></span>
+              Aurora Lime
+            </button>
+            <button type="button" class="theme-chip" data-site-theme="midnight" aria-pressed="false">
+              <span class="theme-swatch" style="background:linear-gradient(135deg,#38bdf8 50%,#818cf8 50%);" aria-hidden="true"></span>
+              Midnight Cobalt
+            </button>
+            <button type="button" class="theme-chip" data-site-theme="ember" aria-pressed="false">
+              <span class="theme-swatch" style="background:linear-gradient(135deg,#ff6b35 50%,#fbbf24 50%);" aria-hidden="true"></span>
+              Track Ember
+            </button>
+            <button type="button" class="theme-chip" data-site-theme="crimson" aria-pressed="false">
+              <span class="theme-swatch" style="background:linear-gradient(135deg,#fb3767 50%,#f472b6 50%);" aria-hidden="true"></span>
+              Stealth Crimson
+            </button>
+            <button type="button" class="theme-chip" data-site-theme="light" aria-pressed="false">
+              <span class="theme-swatch" style="background:linear-gradient(135deg,#4d7c0f 50%,#0369a1 50%);" aria-hidden="true"></span>
+              Daylight Sun
+            </button>
           </div>
         </div>
       </div>
@@ -269,10 +330,10 @@
             <h3>For Individual Vaulters</h3>
             <p>Keep your own season logbook, runway marks, pole bag, and meet film ready at every practice and competition.</p>
             <ul class="clean-list">
-              <li>Separate Bar PR and Bungee PR tracking</li>
-              <li>Voice or text quick updates between attempts</li>
-              <li>Imperial (ft/in, lbs) or Metric (cm/m, kg)</li>
-              <li>Default Dark, Light, and Midnight themes</li>
+              <li>Separate Bar PR, Bungee PR &amp; Push-Off PR tracking</li>
+              <li>Profile tucked cleanly inside Settings for zero clutter</li>
+              <li>8-tier Barrier Clubs (up to 6.00m) &amp; Session Mastery shelf</li>
+              <li>5 Aurora themes including high-contrast Daylight Sun</li>
             </ul>
           </div>
 
@@ -281,10 +342,10 @@
             <h3>For Team Rosters</h3>
             <p>Manage multiple athletes from a single dashboard while keeping every record stored privately on your own device.</p>
             <ul class="clean-list">
+              <li>Active athlete avatar right in the top-left header</li>
               <li>Jump directly into any vaulter&rsquo;s session or history</li>
-              <li>Shared or athlete-specific pole bag inventory</li>
-              <li>Portable JSON backups and spreadsheet CSV export</li>
-              <li>No account walls, ads, or monthly lock-in</li>
+              <li>Auto-sorted shared or per-athlete pole bag inventory</li>
+              <li>Portable JSON backups, CSV export &amp; zero account walls</li>
             </ul>
           </div>
         </div>
@@ -322,7 +383,7 @@
 
             <details class="faq-item">
               <summary>How do I back up or move my data to another device?</summary>
-              <p>Open Settings to export a JSON backup or CSV spreadsheet anytime using your device&rsquo;s Share Sheet (iCloud Drive, Google Drive, OneDrive, or Files) or a synced local folder. Web/PWA builds can also opt into direct Google Drive backups using limited access to only the files the app creates.</p>
+              <p>Open Settings to export a JSON backup or CSV spreadsheet anytime through your device&rsquo;s native OS Share Sheet (iCloud Drive, Google Drive, OneDrive, or Files) or a synced local folder &mdash; no accounts or cloud lock-in required.</p>
             </details>
 
             <details class="faq-item">
@@ -337,7 +398,7 @@
 
             <details class="faq-item">
               <summary>Where is Vaulting Analytics available?</summary>
-              <p>Vaulting Analytics is built for Web/PWA, Desktop, and native iOS &amp; Android. App Store and Google Play releases are currently in preparation. Questions? Email <a href="mailto:support@skewploy.com">support@skewploy.com</a>.</p>
+              <p>Vaulting Analytics is built as a native iOS &amp; Android app (currently in final pre-release testing) alongside Windows Desktop. Questions? Email <a href="mailto:support@skewploy.com">support@skewploy.com</a>.</p>
             </details>
           </div>
         </div>
